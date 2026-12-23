@@ -1,0 +1,39 @@
+{
+  "name": "physiocare-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "test": "node --test test/production-mode.test.js"
+  },
+  "keywords": [],
+  "author": "Khushi Rai",
+  "license": "ISC",
+  "description": "PhysioCare REST API (Express + Supabase Postgres)",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.128.0",
+    "@supabase/supabase-js": "^2.117.3",
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "pdfkit": "^0.20.2",
+    "pg": "^8.23.1",
+    "physiocare": "file:.."
+  },
+  "devDependencies": {
+    "mongodb": "^7.7.0",
+    "nodemon": "^3.1.14"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

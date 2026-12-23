@@ -1,0 +1,54 @@
+services:
+  - type: web
+    name: physiocare-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start # runs "node server.js"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      # Required (server exits without DATABASE_URL and JWT_SECRET)
+      - key: DATABASE_URL # Supabase Session pooler connection string
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY # backend only - never expose to the frontend
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+      # URLs (set in the dashboard, no trailing slash)
+      - key: FRONTEND_URL
+        sync: false
+      - key: BACKEND_URL
+        sync: false
+
+      # Email OTP via EmailJS
+      - key: EMAILJS_SERVICE_ID
+        sync: false
+      - key: EMAILJS_TEMPLATE_ID
+        sync: false
+      - key: EMAILJS_PUBLIC_KEY
+        sync: false
+      - key: EMAILJS_PRIVATE_KEY
+        sync: false
+
+      # Google login (optional)
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+
+      # Cyan AI assistant (optional)
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CHAT_MODEL
+        sync: false
+
+      # PORT is injected by Render automatically; do not set it.
